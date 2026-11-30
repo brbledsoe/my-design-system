@@ -10,7 +10,7 @@ Start with the area that answers your question. For implementation, use the stan
 | `guides/` | Task-oriented workflows. Create this directory when the first standalone guide is ready. For now, see [Add a catalog entry](../README.md#add-a-catalog-entry). |
 | [Reference](reference/README.md) | Technical facts, public contracts, and compatibility information. |
 | [Research](research/README.md) | Evidence, proposals, and experiments for evaluating future changes. |
-| `decisions/` | Historical records of significant architectural decisions and their rationale. Create this directory when the first decision is recorded. |
+| `decisions/` | Significant architectural decisions and their rationale. See [Build Vue Button on Box’s shared styling rules](decisions/0001-build-vue-button-on-box.md) and [Adapt Box columns to the available width](decisions/0002-let-box-own-fixed-column-layouts.md). |
 
 ## Authority and discovery
 
