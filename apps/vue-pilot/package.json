@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit && node check-row-aliases.mjs"
   },
   "dependencies": {
     "@my-design-system/vue": "workspace:*",

@@ -17,7 +17,7 @@ pnpm --filter native-pilot start
 
 Run the two app commands in separate terminals. The native app uses Expo SDK 56 and can be opened with a compatible Expo Go client or development build.
 
-The Vue server serves the [catalog](apps/vue-pilot/index.html) at `/`, with a [Box reference](apps/vue-pilot/box.html) and the [Notification preferences example](apps/vue-pilot/notification-preferences.html).
+The Vue server serves the [catalog](apps/vue-pilot/index.html) at `/`. Open [Layout foundations](apps/vue-pilot/layout.html) at `/layout.html` for working UiBase, Page, Row and Col examples, adjustable preview widths and the consuming Vue source. The [Box reference](apps/vue-pilot/box.html) and [Notification preferences example](apps/vue-pilot/notification-preferences.html) also run from the catalog.
 
 ## Add a catalog entry
 

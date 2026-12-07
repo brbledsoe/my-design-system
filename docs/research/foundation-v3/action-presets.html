@@ -1,0 +1,122 @@
+<style>
+  #action-presets { color-scheme: light dark; }
+  #action-presets .stage {
+    --canvas: light-dark(#e9edf1, #17232c);
+    --panel: light-dark(#ffffff, #22313b);
+    --well: light-dark(#f0f2f4, #18252f);
+    --ink: light-dark(#1b3040, #f1f5f5);
+    --soft-ink: light-dark(#465766, #beccd4);
+    --edge: light-dark(#c9d2da, #536571);
+    --action: light-dark(#174d78, #a9d4f3);
+    --on-action: light-dark(#ffffff, #112939);
+    --secondary: light-dark(#e2e6e9, #394955);
+    --on-secondary: var(--ink);
+    --hover: light-dark(#dce1e4, #394953);
+    --focus: light-dark(#064e84, #a7d9fd);
+    --panel-radius: 3px;
+    --control-radius: 2px;
+    --inset: 16px;
+    box-sizing: border-box;
+    padding: clamp(12px, 3.5%, 24px);
+    color: var(--ink);
+    font: 400 15px/1.4 "Segoe UI", sans-serif;
+  }
+  #action-presets .tinted {
+    --canvas: light-dark(#eaf0ea, #1b2821);
+    --panel: light-dark(#fffef9, #27372d);
+    --well: light-dark(#f1f3e9, #1b2b20);
+    --ink: light-dark(#213c32, #ebf3e9);
+    --soft-ink: light-dark(#4f6052, #c2d2bd);
+    --edge: light-dark(#c8d3c4, #52654f);
+    --action: light-dark(#24563d, #b0deba);
+    --on-action: light-dark(#ffffff, #152d1b);
+    --secondary: light-dark(#dceedd, #374e3c);
+    --on-secondary: light-dark(#254c31, #d4ecd2);
+    --hover: light-dark(#e1e3da, #3c483e);
+    --focus: light-dark(#286042, #b5e4bc);
+    --panel-radius: 20px;
+    --control-radius: 16px;
+    --inset: 20px;
+  }
+  #action-presets .canvas { padding: 12px; background: var(--canvas); }
+  #action-presets .panel { margin-top: 6px; padding: var(--inset); border: 1px solid var(--edge); border-radius: var(--panel-radius); background: var(--panel); }
+  #action-presets .well { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0; padding: 8px 10px; background: var(--well); border-radius: var(--control-radius); }
+  #action-presets .label { color: var(--soft-ink); font: 500 12px/1.45 "Segoe UI", sans-serif; }
+  #action-presets .name { margin: 1px 0; font-size: 19px; font-weight: 600; }
+  #action-presets .buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  #action-presets button.sample { box-sizing: border-box; min-height: 38px; padding: 7px 15px; border: 1px solid transparent; border-radius: var(--control-radius); font: 600 14px/1.3 "Segoe UI", sans-serif; cursor: default; }
+  #action-presets button[data-role=primary] { color: var(--on-action); background: var(--action); }
+  #action-presets button[data-role=secondary] { color: var(--on-secondary); background: var(--secondary); }
+  #action-presets button[data-role=ghost] { min-width: 44px; padding-inline: 8px; color: var(--ink); background: transparent; font-weight: 700; font-size: 20px; }
+  #action-presets button.sample:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #action-presets button[data-role=ghost]:is(:hover,:focus-visible) { background: var(--hover); }
+  #action-presets button.sample:active { box-shadow: inset 0 0 0 2px currentColor; }
+  #action-presets output { display: block; min-height: 2.9em; padding: 9px 2px 0; color: var(--soft-ink); font-size: 13px; }
+  @media (pointer: coarse) { #action-presets button.sample { min-height: 44px; } }
+</style>
+<div id="action-presets">
+  <div class="viz-carousel viz-dotted-background" aria-label="Two white-label themes for the same action presets">
+    <section class="stage" data-variant="Crisp · neutral" aria-label="Crisp theme">
+      <div class="canvas">
+        <span class="label">Canvas</span>
+        <div class="panel">
+          <span class="label">Panel</span>
+          <h3 class="name">Weekly digest</h3>
+          <div class="well">
+            <div><span class="label">Well</span><div>Friday at 09:00</div></div>
+            <button class="sample" type="button" data-role="ghost" aria-label="Inspect the ghost More actions preset">···</button>
+          </div>
+          <div class="buttons"><button class="sample" type="button" data-role="secondary" aria-label="Inspect the secondary Preview preset">Preview</button><button class="sample" type="button" data-role="primary" aria-label="Inspect the primary Save preset">Save</button></div>
+        </div>
+        <output aria-live="polite">Ghost · visible ink at rest, neutral fill on hover or keyboard focus.</output>
+      </div>
+    </section>
+    <section class="stage tinted" data-variant="Rounded · brand tint" aria-label="Rounded theme" hidden>
+      <div class="canvas">
+        <span class="label">Canvas</span>
+        <div class="panel">
+          <span class="label">Panel</span>
+          <h3 class="name">Weekly digest</h3>
+          <div class="well">
+            <div><span class="label">Well</span><div>Friday at 09:00</div></div>
+            <button class="sample" type="button" data-role="ghost" aria-label="Inspect the ghost More actions preset">···</button>
+          </div>
+          <div class="buttons"><button class="sample" type="button" data-role="secondary" aria-label="Inspect the secondary Preview preset">Preview</button><button class="sample" type="button" data-role="primary" aria-label="Inspect the primary Save preset">Save</button></div>
+        </div>
+        <output aria-live="polite">Ghost · visible ink at rest, neutral fill on hover or keyboard focus.</output>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById('action-presets');
+    const roles = ['ghost', 'primary', 'secondary'];
+    const stages = Array.from(root.querySelectorAll('.stage'));
+    const selected = ['ghost', 'ghost'];
+    function show(stage, role) {
+      if (!roles.includes(role)) return;
+      selected[stages.indexOf(stage)] = role;
+      const descriptions = {
+        ghost: 'Ghost · visible ink at rest, neutral fill on hover or keyboard focus.',
+        primary: 'Primary · brand fill with its paired ink.',
+        secondary: stage.classList.contains('tinted')
+          ? 'Secondary · brand-tinted background with paired ink.'
+          : 'Secondary · neutral background with paired ink.'
+      };
+      stage.querySelector('output').textContent = descriptions[role];
+    }
+    function restore(state) {
+      const values = state?.privateContent?.selected;
+      if (Array.isArray(values)) stages.forEach((stage, i) => show(stage, values[i]));
+    }
+    restore(window.openai?.widgetState);
+    window.addEventListener('openai:set_globals', e => restore(e.detail?.globals?.widgetState));
+    root.addEventListener('click', e => {
+      const button = e.target.closest('button[data-role]');
+      if (!button) return;
+      show(button.closest('.stage'), button.dataset.role);
+      window.openai?.setWidgetState?.({ privateContent: { selected: [...selected] } })?.catch(() => {});
+    });
+  })();
+</script>

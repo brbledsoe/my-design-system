@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Button, Switch } from '@my-design-system/vue'
+import { Button, Page, Switch } from '@my-design-system/vue'
 
 const theme = ref<'light' | 'dark'>('light')
 const weeklyDigest = ref(false)
@@ -17,7 +17,7 @@ function save() {
 
 <template>
   <main class="settings" :data-mds-theme="theme">
-    <div class="settings__body">
+    <Page class="settings__body" :padding-x="0" :gap="0">
       <nav aria-label="Catalog"><a href="./">Back to catalog</a></nav>
       <h1>Notification preferences</h1>
       <p>Choose which updates you get by email.</p>
@@ -44,7 +44,7 @@ function save() {
           @update:model-value="theme = $event ? 'dark' : 'light'"
         />
       </div>
-    </div>
+    </Page>
   </main>
 </template>
 

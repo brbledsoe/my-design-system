@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
+import { verifyLayout } from './verify-vue-layout.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const scope = '@my-design-system'
@@ -106,10 +107,11 @@ async function verifyNative(directory, tokens, native) {
 }
 
 async function verifyBrowser(directory, tokenVersion) {
+  const htmlFiles = (await readdir(join(directory, 'dist'))).filter(file => file.endsWith('.html'))
   const server = createServer(async (request, response) => {
-    const path = request.url === '/' ? '/index.html' : request.url
-    const asset = /^\/(?:index\.html|box\.html|notification-preferences\.html|assets\/[\w.-]+\.(?:css|js))$/.exec(path)?.[0].slice(1)
-    if (!asset) return response.writeHead(404).end()
+    const path = request.url.split('?')[0]
+    const asset = path === '/' ? 'index.html' : path.slice(1)
+    if (!htmlFiles.includes(asset) && !/^assets\/[\w.-]+\.(?:css|js)$/.test(asset)) return response.writeHead(404).end()
     const mime = asset.endsWith('.css') ? 'text/css' : asset.endsWith('.js') ? 'text/javascript' : 'text/html'
     try {
       const content = await readFile(join(directory, 'dist', asset))
@@ -197,6 +199,7 @@ async function verifyBrowser(directory, tokenVersion) {
     await page.keyboard.press('Space')
     assert.ok(await save.isEnabled())
     assert.equal((await style()).color, toRgb(themes.dark.color.action))
+    await verifyLayout(page, `http://127.0.0.1:${address.port}`, htmlFiles)
     assert.deepEqual(errors, [])
     console.log('Vue catalog and packed demo: navigation, keyboard, save state, and light/dark styling passed')
   } finally {

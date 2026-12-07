@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  background: #f8f9f5;
+  color: var(--mds-color-text);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--mds-color-action); }
+:focus-visible { outline: 2px solid var(--mds-color-focus); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { line-height: 1.18; letter-spacing: -.035em; }
+h1 { margin: 1rem 0 1.5rem; font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1rem; }
+p { color: var(--mds-color-muted); }
+.gallery { padding-block: clamp(1.25rem, 4vw, 3rem); }
+.gallery main { min-inline-size: 0; }
+.back, .toolbar a { font-weight: 600; font-size: .875rem; }
+.examples { display: flex; flex-wrap: wrap; gap: .35rem; padding-bottom: 1rem; border-bottom: 1px solid var(--mds-color-border); }
+.examples a, .toolbar button { border: 1px solid var(--mds-color-border); border-radius: 5px; padding: .4rem .7rem; background: white; color: inherit; font: inherit; font-size: .875rem; text-decoration: none; cursor: pointer; }
+.examples a[aria-current], .toolbar button[aria-pressed="true"] { color: var(--mds-color-on-action); border-color: var(--mds-color-action); background: var(--mds-color-action); }
+.intro { padding-block: 1.5rem 1rem; }
+.intro p { max-inline-size: 76ch; margin-top: .4rem; }
+.workbench, details { border: 1px solid var(--mds-color-border); border-radius: 8px; background: white; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem .8rem; border-bottom: 1px solid var(--mds-color-border); }
+.toolbar button { padding: .25rem .5rem; margin: .1rem; }
+.stage { padding: 1rem; overflow-x: auto; background: #e4e9df; border-radius: 0 0 8px 8px; }
+iframe { display: block; margin-inline: auto; border: 0; background: white; box-shadow: 0 1px 4px #15291a20; }
+details { margin-top: .75rem; }
+summary { cursor: pointer; padding: .65rem 1rem; font-family: ui-monospace, monospace; font-size: .875rem; }
+pre { margin: 0; padding: 1rem; overflow: auto; background: #182920; color: #eaf2e7; font: .85rem/1.55 ui-monospace, monospace; border-radius: 0 0 7px 7px; }
+.import-note { margin-block: 1rem .4rem; }
+.preview { background: white; }
+.preview #app { padding-block: 1.25rem; }
+.preview label { font-weight: 600; }
+.preview input[type="range"] { display: block; width: min(20rem, 100%); accent-color: var(--mds-color-action); }
+.preview .mds-button { overflow-wrap: anywhere; }
+.preview header p { margin-top: .25rem; }

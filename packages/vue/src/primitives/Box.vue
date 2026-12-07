@@ -1,5 +1,7 @@
 <script setup lang="ts">
-interface Props {
+import type { RowItemProps } from './row-sizing'
+
+interface Props extends /* @vue-ignore */ RowItemProps {
   as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav'
   padding?: 'none' | 'small' | 'medium' | 'large' | 'xLarge'
 }

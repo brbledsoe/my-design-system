@@ -1,5 +1,11 @@
 import './styles.css'
 
+export { default as UiBase } from './primitives/UiBase.vue'
+export { default as Page } from './primitives/Page.vue'
+export { default as Row } from './primitives/Row.vue'
+export { default as Col } from './primitives/Col.vue'
+export type { UiBaseProps } from './primitives/foundation'
+export type { RowItemProps } from './primitives/row-sizing'
 export { default as Box } from './primitives/Box.vue'
 export { default as Button } from './Button.vue'
 export { default as Switch } from './Switch.vue'

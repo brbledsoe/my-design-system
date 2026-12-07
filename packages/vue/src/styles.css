@@ -1,17 +1,58 @@
+.mds-stack, .mds-row {
+  box-sizing: border-box;
+  display: flex;
+  --mds-gap: var(--mds-space-small);
+  gap: var(--mds-gap);
+}
+.mds-stack { flex-direction: column; }
+.mds-row {
+  flex-flow: row wrap;
+  align-items: end;
+  container: mds-row / inline-size;
+}
+.mds-row--nowrap { flex-wrap: nowrap; }
+.mds-row > * {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  /* A nested Row can have its own gap and still take a share of its parent. */
+  --mds-track-gap: var(--mds-space-small);
+  --mds-track: calc((100% + var(--mds-track-gap)) / 12);
+  --mds-basis: initial;
+  --mds-grow: 0;
+  flex: var(--mds-grow) 1 var(--mds-basis, auto);
+}
+.mds-row > :where(.mds-col, [col=""], [col="true"]) {
+  --mds-grow: 1;
+  /* Zero basis shares space equally. The automatic minimum measures the field inside. */
+  --mds-basis: 0px;
+}
+.mds-row > :where(.mds-width-content) { --mds-grow: 0; --mds-basis: auto; }
+.mds-row[data-gap="0"] > * { --mds-track-gap: 0px; }
+.mds-row[data-gap="medium"] > * { --mds-track-gap: var(--mds-space-medium); }
+.mds-row[data-gap="large"] > * { --mds-track-gap: var(--mds-space-large); }
+.mds-row[data-gap="xLarge"] > * { --mds-track-gap: var(--mds-space-x-large); }
+.mds-bg-surface { background-color: var(--mds-color-surface); color: var(--mds-color-text); }
+.mds-bg-canvas { background-color: var(--mds-color-canvas); color: var(--mds-color-text); }
+.mds-bg-action { background-color: var(--mds-color-action); color: var(--mds-color-on-action); }
+.mds-bordered { border: 1px solid var(--mds-color-border); }
+.mds-shape-control { border-radius: var(--mds-radius-control); }
+.mds-shape-panel { border-radius: var(--mds-radius-panel); }
+@media (hover: hover) {
+  .mds-interactive:where(:hover:not(:disabled)) { background-color: color-mix(in srgb, var(--mds-color-surface) 90%, var(--mds-color-text)); }
+  .mds-bg-action.mds-interactive:where(:hover:not(:disabled)) { background-color: color-mix(in srgb, var(--mds-color-action) 85%, var(--mds-color-pressed)); }
+}
+.mds-interactive:where(:active:not(:disabled)) { background-color: var(--mds-color-border); }
+.mds-bg-action.mds-interactive:where(:active:not(:disabled)) { background-color: var(--mds-color-pressed); }
+
 .mds-button {
   min-block-size: var(--mds-size-control);
   min-inline-size: var(--mds-size-control);
-  padding: var(--mds-space-small) var(--mds-space-medium);
   border: 0;
-  border-radius: var(--mds-radius-control);
-  background: var(--mds-color-action);
-  color: var(--mds-color-on-action);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
 
-.mds-button:active:enabled { background: var(--mds-color-pressed); }
 .mds-button:disabled {
   background: var(--mds-color-disabled);
   color: var(--mds-color-on-disabled);
@@ -67,7 +108,7 @@
   background: var(--mds-color-on-action);
 }
 
-.mds-button:focus-visible,
+.mds-interactive:focus-visible,
 .mds-switch__input:focus-visible + .mds-switch__track {
   outline: 2px solid var(--mds-color-focus);
   outline-offset: 3px;

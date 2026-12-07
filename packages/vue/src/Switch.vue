@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import type { RowItemProps } from './primitives/row-sizing'
 
-interface Props {
+interface Props extends /* @vue-ignore */ RowItemProps {
   label: string
   description?: string
   disabled?: boolean
